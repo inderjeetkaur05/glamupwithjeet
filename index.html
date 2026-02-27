@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlamUpwithjeet</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#ffd6ec,#ffc2e2,#ffe6f5);
+}
+.navbar{
+    background:#ff69b4;
+}
+.navbar a{
+    color:white !important;
+}
+.card{
+    border-radius:15px;
+    transition:0.3s;
+}
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 20px rgba(255,105,180,0.4);
+}
+.price{
+    color:#ff1493;
+    font-weight:bold;
+}
+.section{
+    display:none;
+}
+footer{
+    background:#ff69b4;
+    color:white;
+    padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container">
+<a class="navbar-brand fw-bold" href="#">GlamUpwithjeet 💄</a>
+
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#" onclick="showSection('shop')">Shop</a></li>
+<li class="nav-item"><a class="nav-link" href="#" onclick="showSection('cart')">Cart (<span id="cartCount">0</span>)</a></li>
+<li class="nav-item"><a class="nav-link" href="#" onclick="showSection('checkout')">Checkout</a></li>
+<li class="nav-item"><a class="nav-link" href="#" onclick="showSection('login')">Login</a></li>
+<li class="nav-item"><a class="nav-link" href="#" onclick="showSection('admin')">Admin</a></li>
+</ul>
+</div>
+</nav>
+
+<!-- SHOP SECTION -->
+<div class="container mt-5 section" id="shop">
+<h2 class="text-center mb-4">✨ Best Sellers ✨</h2>
+<div class="row">
+
+<!-- Lipstick -->
+<div class="col-md-3">
+<div class="card text-center">
+<img src="https://th.bing.com/th/id/OIP.BFR4T_k-xnWc73SaC-MA1gHaE8" class="card-img-top">
+<div class="card-body">
+<h6>Matte Lipstick</h6>
+<p class="price">₹599</p>
+<button class="btn btn-outline-danger btn-sm"
+onclick="addToCart('Matte Lipstick',599)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<!-- Foundation -->
+<div class="col-md-3">
+<div class="card text-center">
+<img src="https://th.bing.com/th/id/OIP.CSeZr9IAnCwMOWsQlw0zVAHaEK" class="card-img-top">
+<div class="card-body">
+<h6>Liquid Foundation</h6>
+<p class="price">₹899</p>
+<button class="btn btn-outline-danger btn-sm"
+onclick="addToCart('Liquid Foundation',899)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<!-- Eyeshadow -->
+<div class="col-md-3">
+<div class="card text-center">
+<img src="https://franklyflawless.com/wp-content/uploads/2019/11/The-warm-toned-eyeshadows-and-palettes-to-add-to-your-winter-makeup-bag-feat-Tartelette-Toasted-Palette-by-Tarte-close-up.jpg" class="card-img-top">
+<div class="card-body">
+<h6>Eyeshadow Palette</h6>
+<p class="price">₹1299</p>
+<button class="btn btn-outline-danger btn-sm"
+onclick="addToCart('Eyeshadow Palette',1299)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<!-- Skincare (UPDATED IMAGE ✅) -->
+<div class="col-md-3">
+<div class="card text-center">
+<img src="https://i.pinimg.com/originals/b9/3c/55/b93c551a03c9683d80a94d4d47a4bb40.jpg" class="card-img-top">
+<div class="card-body">
+<h6>Glow Skincare Kit</h6>
+<p class="price">₹1199</p>
+<button class="btn btn-outline-danger btn-sm"
+onclick="addToCart('Glow Skincare Kit',1199)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- CART SECTION -->
+<div class="container mt-5 section" id="cart">
+<h2>Your Cart 🛒</h2>
+<div id="cartItems"></div>
+<h4>Total: ₹<span id="total">0</span></h4>
+<button class="btn btn-danger mt-2" onclick="clearCart()">Clear Cart</button>
+</div>
+
+<!-- CHECKOUT SECTION -->
+<div class="container mt-5 section" id="checkout">
+<h2>Checkout 💳</h2>
+<input class="form-control mb-2" placeholder="Full Name">
+<input class="form-control mb-2" placeholder="Address">
+<input class="form-control mb-2" placeholder="Phone">
+<select class="form-control mb-2">
+<option>Cash on Delivery</option>
+<option>UPI</option>
+<option>Card</option>
+</select>
+<button class="btn btn-success" onclick="placeOrder()">Place Order</button>
+</div>
+
+<!-- LOGIN SECTION -->
+<div class="container mt-5 section" id="login">
+<h2>Login</h2>
+<input class="form-control mb-2" placeholder="Email">
+<input type="password" class="form-control mb-2" placeholder="Password">
+<button class="btn btn-primary" onclick="alert('Login Successful 🎉')">Login</button>
+</div>
+
+<!-- ADMIN SECTION -->
+<div class="container mt-5 section" id="admin">
+<h2>Admin Panel 👩‍💻</h2>
+<input id="pname" class="form-control mb-2" placeholder="Product Name">
+<input id="pprice" class="form-control mb-2" placeholder="Price">
+<button class="btn btn-dark" onclick="addAdminProduct()">Add Product (Demo)</button>
+</div>
+
+<footer class="text-center mt-5">
+© 2026 GlamUpwithjeet | Shine with Confidence ✨
+</footer>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function showSection(id){
+document.querySelectorAll('.section').forEach(sec=>sec.style.display="none");
+document.getElementById(id).style.display="block";
+if(id==="cart") displayCart();
+}
+
+function addToCart(name,price){
+cart.push({name,price});
+localStorage.setItem("cart",JSON.stringify(cart));
+updateCartCount();
+alert(name+" added to cart!");
+}
+
+function displayCart(){
+let items="";
+let total=0;
+cart.forEach(item=>{
+items+=`<p>${item.name} - ₹${item.price}</p>`;
+total+=item.price;
+});
+document.getElementById("cartItems").innerHTML=items;
+document.getElementById("total").innerText=total;
+}
+
+function updateCartCount(){
+document.getElementById("cartCount").innerText=cart.length;
+}
+
+function clearCart(){
+cart=[];
+localStorage.removeItem("cart");
+displayCart();
+updateCartCount();
+}
+
+function placeOrder(){
+alert("Order Placed Successfully 💖");
+clearCart();
+}
+
+function addAdminProduct(){
+alert("Product Added (Demo Only)");
+}
+
+updateCartCount();
+showSection('shop');
+</script>
+
+</body>
+</html>
